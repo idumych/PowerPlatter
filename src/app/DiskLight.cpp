@@ -70,8 +70,12 @@ status_t
 PowerPlatterLight::Archive(BMessage* archive, bool deep) const
 {
 	status_t status = BView::Archive(archive, deep);
+#ifndef APP_VOS
+	// Renku: the app itself is the add-on. V\OS loads PowerPlatterLight.so,
+	// which stays loaded, and can't load the app (a PIE) as a library.
 	if (status == B_OK)
 		status = archive->AddString("add_on", POWERPLATTER_SIGNATURE);
+#endif
 	if (status == B_OK)
 		status = archive->AddString("class", "PowerPlatterLight");
 	return status;
