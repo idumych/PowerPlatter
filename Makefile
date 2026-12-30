@@ -138,7 +138,8 @@ $(NAME): $(OBJS) $(EXTRA_OBJS) $(RDEF) $(RSRC_DEPS)
 	@mkdir -p obj
 	$(CXX) $(LDFLAGS) $(OBJS) $(EXTRA_OBJS) -o $@ $(LIBS)
 	$(RESOURCES)
-	@if command -v mimeset >/dev/null 2>&1; then mimeset -f $@; fi
+	@# cross builds: build-hpkg-cross.sh runs mimeset with the sysroot's MIME database
+	@if [ -z "$(HAIKU_CROSS)" ] && command -v mimeset >/dev/null 2>&1; then mimeset -f $@; fi
 
 deb: all
 	sh packaging/build-deb.sh
