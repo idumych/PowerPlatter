@@ -31,8 +31,9 @@ Disk reads reach the app.
 
 Steps:
 1. Start a disk read that the cache can't serve:
-   - Renku: `cat` a large system file you haven't read since boot, e.g. the
-     largest in `/boot/system/lib`;
+   - Renku: write a new 300 MB file (`dd if=/dev/zero of=~/pp-test.dat bs=1M
+     count=300`), then delete it. Without the kernel counters the app sees data
+     entering the file cache, and a cached read wouldn't count again;
    - VitruvianOS: `sudo dd if=<the root disk> of=/dev/null bs=64k count=20000`;
    - Linux: `dd if=<a 200 MB file> of=/dev/null bs=1M iflag=direct`.
 2. After 1.5 s, take a screenshot of the window.

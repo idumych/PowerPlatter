@@ -3,9 +3,9 @@
 ![PowerPlatter: hear your disks like it's 1989](docs/hero.png)
 
 **The sound of an old hard disk, played from your disks' real activity**, natively
-on [Renku OS](https://github.com/RenkuOS/Source) (a fork of Haiku). Builds for
-[VitruvianOS](https://v-os.dev) (V\OS), a BeOS-like OS based on Linux, and for Linux
-through [Hokku](https://github.com/idumych/hokku) are on the way.
+on [Renku OS](https://github.com/RenkuOS/Source) (a fork of Haiku), on
+[VitruvianOS](https://v-os.dev) (V\OS), a BeOS-like OS based on Linux, and on Linux
+through [Hokku](https://github.com/idumych/hokku).
 
 PowerPlatter watches how much your disks read and write. When they get busy, it
 plays the seek and click sounds of a real drive, and it lets them fade out when the
@@ -13,8 +13,12 @@ disk goes quiet. There are 64 recorded drives, from 1980 to 2020, to choose from
 An amber light in the Deskbar flickers with the disk, like a computer's front panel.
 It is written against the BeAPI.
 
-> **Nothing is released yet.** PowerPlatter runs on Renku OS when built from source
-> (see [Building](#building)); packages for Renku, VitruvianOS and Linux will follow.
+> **[Download PowerPlatter 0.1.0](https://github.com/idumych/PowerPlatter/releases/tag/v0.1.0)**
+> for Renku OS (x86_64), VitruvianOS (amd64) and Linux (x86_64, aarch64).
+> Renku: `pkgman install ./powerplatter-0.1.0-1-x86_64.hpkg` ·
+> VitruvianOS: `sudo apt install ./powerplatter_0.1.0-1_amd64.deb` ·
+> Linux: `chmod +x PowerPlatter-0.1.0-x86_64.AppImage && ./PowerPlatter-0.1.0-x86_64.AppImage`
+> (`-aarch64` on ARM). arm64 packages for Renku and VitruvianOS come in a later release.
 > [Status](#status) says what has been tested.
 
 ## Where it comes from
@@ -58,14 +62,18 @@ following the
   is what the light and sounds use when the system has it. Renku gains it with
   [RenkuOS/Source#2550](https://github.com/RenkuOS/Source/pull/2550) (open).
 - **File cache (approximate):** without the counters, PowerPlatter watches the file
-  cache grow. That sees reads only, and not those served from the cache.
+  cache grow. That sees reads that miss the cache and newly written data, but not
+  reads served from the cache, nor data written again over cached pages.
 - **Disk statistics:** on Linux and VitruvianOS, `/proc/diskstats`, whole disks only.
+
+On Linux there is no Deskbar, so the light is in the window only.
 
 Volume, threshold, drive age, the drive and the window's place are remembered.
 
 ## Screenshots
 
-Taken on Renku OS hrev60072 in a VM, with the kernel change from #2550.
+Taken on Renku OS hrev60072 in a VM, with the kernel change from #2550, unless the
+caption says otherwise.
 
 | | |
 |---|---|
@@ -73,6 +81,8 @@ Taken on Renku OS hrev60072 in a VM, with the kernel change from #2550.
 | **Disk busy**: 314 MB in the last sample, the light on | **Drive menu**: Randomize, your own sounds, the Deskbar light |
 | ![The list of 64 recorded drives](docs/screenshots/renku-drives.png) | ![The light in the Deskbar, lit](docs/screenshots/renku-deskbar-light.png) <br><br> ![The light's menu in the Deskbar](docs/screenshots/renku-deskbar-menu.png) |
 | **The drives**: 64 recordings, 1980 to 2020 | **The Deskbar light**: lit during a disk read, and its menu |
+| ![PowerPlatter on VitruvianOS while the disk is busy](docs/screenshots/vos-busy.png) | ![PowerPlatter on Linux while the disk is busy](docs/screenshots/linux-busy.png) |
+| **VitruvianOS** (amd64): reading `/proc/diskstats` | **Linux** (X11, through Hokku) |
 
 ## Status
 
@@ -83,9 +93,9 @@ Taken on Renku OS hrev60072 in a VM, with the kernel change from #2550.
 | Light in the window and the Deskbar | Works on Renku: lit during disk reads and writes, dark when idle; the Deskbar menu works |
 | Disk counters (kernel) | Work on Renku with #2550: the light and sounds follow real disk traffic |
 | File-cache fallback | Works on Renku without #2550: follows reads that miss the cache |
-| `.hpkg` package | Not yet: the packaging doesn't include the recordings yet |
-| `.deb` packages for VitruvianOS | Not yet built |
-| AppImage for Linux | Not yet built |
+| `.hpkg` for Renku x86_64 | 0.1.0: installed and tested on Renku hrev60072 (stock kernel, so the file-cache fallback) in a VM |
+| `.deb` for VitruvianOS amd64 | 0.1.0: installed and tested on V\OS in a VM: sound set, disk statistics, the Deskbar light |
+| AppImage for Linux | 0.1.0: x86_64 tested under X11 (Xvfb); x86_64 and aarch64 start under X11 and Wayland in CI |
 
 **Known limits:**
 - Without #2550, Renku can't measure writes or reads served from the cache, so the
@@ -104,10 +114,11 @@ Taken on Renku OS hrev60072 in a VM, with the kernel change from #2550.
 
 | Platform | State |
 |---|---|
-| Renku OS x86_64 | Works, built from source; tested in a VM |
-| Renku OS arm64 | Not yet built |
-| VitruvianOS, amd64 and arm64 | Not yet built |
-| Linux (through Hokku), x86_64 and aarch64 | Not yet built |
+| Renku OS x86_64 | 0.1.0 `.hpkg`; tested in a VM |
+| Renku OS arm64 | Not in 0.1.0: Renku's arm64 repository lists a system package it doesn't serve (404), so the package can't be built against it |
+| VitruvianOS amd64 | 0.1.0 `.deb`; tested in a VM |
+| VitruvianOS arm64 | Not in 0.1.0: the V\OS arm64 repository has `vos-buildtools` from an older build than `vos` and `vos-dev`, so the SDK can't be put together |
+| Linux (through Hokku), x86_64 and aarch64 | 0.1.0 AppImages; x86_64 tested, aarch64 started in CI |
 
 ## Using it
 
@@ -141,7 +152,8 @@ On a Linux host, `make test` runs the core tests, and
   disk, and `DiskCounter` reads the activity from the kernel counters, the file cache
   or `/proc/diskstats`.
 - The light (`DiskLight.cpp`) is an archivable view, so the Deskbar can load it from
-  the app itself. It reads the disk on its own, every 100 ms.
+  the app itself (on VitruvianOS, from `PowerPlatterLight.so`). It reads the disk on
+  its own, every 100 ms.
 
 ## Licence
 
