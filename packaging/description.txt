@@ -1,0 +1,5 @@
+PowerPlatter plays the sound of an old hard disk while your computer's disks are really working: the hum of a spinning drive, and the clatter of its heads whenever data is read or written.
+
+It comes with recordings of over sixty drives from the 1980s and 1990s, from Ampex and Rodime to Seagate, Conner and Quantum, and it can play any folder of sounds in the same format. A hard disk light shows the same activity in its window, and can sit in the Deskbar.
+
+PowerPlatter is a port of DiskClick by Deervo, with its drive recordings, and isn't affiliated with or endorsed by Deervo.

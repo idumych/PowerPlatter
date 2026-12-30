@@ -1,0 +1,6 @@
+powerplatter (0.1.0-1) unstable; urgency=medium
+
+  * First release: a port of DiskClick by Deervo, with its drive
+    recordings, and a hard disk light for the Deskbar.
+
+ -- Ian Dumych <idumych@gmail.com>  Wed, 30 Dec 2026 13:07:52 -0800
