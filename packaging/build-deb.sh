@@ -43,6 +43,17 @@ install -m 0755 "$APP_NAME" "$PKG/system/apps/$APP_NAME"
 # the Deskbar entry as on Renku (DESKBAR_NAME, e.g. "Space Trader" for SpaceTrader)
 ln -s "/system/apps/$APP_NAME" "$PKG/system/data/deskbar/menu/Applications/${DESKBAR_NAME:-$APP_NAME}"
 ln -s "/system/apps/$APP_NAME" "$PKG/usr/bin/$APP_CMD"
+# Data folders (haiku-app.env DATA_DIRS: "<source>:<name> …"), copied whole to
+# $PKG/system/data/<name>; names inside them may contain spaces, the pairs may not.
+for pair in ${DATA_DIRS:-}; do
+	mkdir -p "$PKG/system/data/$(dirname "${pair#*:}")"
+	cp -RL "${pair%%:*}" "$PKG/system/data/${pair#*:}"
+done
+# Other files the app needs (haiku-app.env DEB_EXTRA_FILES: "<built file>:<path in the
+# package> …", e.g. a Deskbar add-on: glibc won't load the app itself as one)
+for pair in ${DEB_EXTRA_FILES:-}; do
+	install -D -m 0755 "${pair%%:*}" "$PKG/${pair#*:}"
+done
 
 # 3. Attributes. dpkg drops xattrs, so they ship on an EMPTY placeholder in a
 #    tarball, and postinst copies the attributes (not the file!) onto the

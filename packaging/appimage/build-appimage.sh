@@ -66,6 +66,12 @@ rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/lib" "$APPDIR/usr/share/cosmoe" \
 	"$APPDIR/usr/share/fonts/noto" "$APPDIR/etc/fonts" "$DOC"
 install -m 0755 "$APP_NAME" "$APPDIR/usr/bin/$APP_NAME"
+# Data folders (haiku-app.env DATA_DIRS: "<source>:<name> …"), copied whole to
+# $APPDIR/usr/share/<name>; names inside them may contain spaces, the pairs may not.
+for pair in ${DATA_DIRS:-}; do
+	mkdir -p "$APPDIR/usr/share/$(dirname "${pair#*:}")"
+	cp -RL "${pair%%:*}" "$APPDIR/usr/share/${pair#*:}"
+done
 # Files the app runs or reads besides itself (haiku-app.env APPIMAGE_EXTRA_FILES,
 # "source:dest" pairs, dest relative to the AppDir, e.g. a helper tool and its
 # library in usr/lib/<app>). One whose source wasn't built on this architecture

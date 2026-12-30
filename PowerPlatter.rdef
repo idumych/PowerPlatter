@@ -6,7 +6,7 @@ resource app_version {
 	major  = 0,
 	middle = 1,
 	minor  = 0,
-	variety = B_APPV_DEVELOPMENT,
+	variety = B_APPV_FINAL,
 	internal = 0,
 	short_info = "PowerPlatter",
 	long_info = "PowerPlatter 0.1.0, the sound of an old hard disk from your disks' real activity"

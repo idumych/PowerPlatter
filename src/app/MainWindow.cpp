@@ -60,7 +60,7 @@ FindSoundsDirectory()
 	fs::path dir = fs::path(app.Path()).parent_path();
 	for (const fs::path& candidate : {dir / "sounds",
 			dir / ".." / "data" / "PowerPlatter" / "sounds",
-			dir / ".." / "share" / "powerplatter" / "sounds"}) {
+			dir / ".." / "share" / "PowerPlatter" / "sounds"}) {
 		std::error_code error;
 		if (fs::is_directory(candidate, error))
 			return fs::canonical(candidate, error).string();

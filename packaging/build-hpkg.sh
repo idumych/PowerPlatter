@@ -34,6 +34,12 @@ rm -rf "$PKG"
 mkdir -p "$PKG/$(dirname "$APP_PATH")" "$PKG/bin" "$PKG/data/deskbar/menu/Applications" \
 	"$PKG/documentation/packages/$APP_CMD"
 cp "$APP_NAME" "$PKG/$APP_PATH"
+# Data folders (haiku-app.env DATA_DIRS: "<source>:<name> …"), copied whole to
+# $PKG/data/<name>; names inside them may contain spaces, the pairs may not.
+for pair in ${DATA_DIRS:-}; do
+	mkdir -p "$PKG/data/$(dirname "${pair#*:}")"
+	cp -RL "${pair%%:*}" "$PKG/data/${pair#*:}"
+done
 mimeset -f "$PKG/$APP_PATH"
 ln -s "../$APP_PATH" "$PKG/bin/$APP_CMD"
 ln -s "../../../../$APP_PATH" \
