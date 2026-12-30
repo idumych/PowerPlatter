@@ -1,0 +1,14 @@
+{
+  "name": "PowerPlatter",
+  "title": ["Hear your disks", "like it's 1989."],
+  "subtitle": ["Real hard-drive recordings, played from", "your disks' actual reads and writes."],
+  "chips": [["Renku OS", "native"], ["Deskbar", "disk light"], ["64 drives", "1980–2020"]],
+  "footer": "BeAPI  ·  a DiskClick port  ·  MIT",
+  "style": "beos",
+  "cards": [
+    {"path": "../screenshots/renku-drives.png", "caption": "64 recorded drives", "crop": [50, 0, 320, 470], "x": 760, "y": 30, "width": 260, "angle": 4},
+    {"path": "../screenshots/renku-drive-menu.png", "caption": "Drive menu", "x": 560, "y": 250, "width": 330, "angle": -3},
+    {"path": "../screenshots/renku-busy.png", "caption": "Disk busy", "x": 900, "y": 230, "width": 330, "angle": 2},
+    {"path": "renku-desktop.png", "caption": "Light in the Deskbar", "crop": [478, 735, 802, 800], "x": 650, "y": 520, "width": 420, "angle": 0}
+  ]
+}
