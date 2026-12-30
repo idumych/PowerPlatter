@@ -126,6 +126,10 @@ DiskCounter::_OpenDisks()
 bool
 DiskCounter::_ReadKernel(uint64_t& bytes)
 {
+	// On a kernel without the counters the ioctl reaches the disk drivers,
+	// and some log every unknown one: ask once, then never again.
+	if (fKernelChecked && !fKernelHasCounters)
+		return false;
 	if (fOpenedAt < 0 || system_time() - fOpenedAt > kRescanInterval)
 		_OpenDisks();
 
@@ -137,6 +141,15 @@ DiskCounter::_ReadKernel(uint64_t& bytes)
 			continue;
 		bytes += stats.bytes_read + stats.bytes_written;
 		any = true;
+	}
+	if (!fKernelChecked && !fDisks.empty()) {
+		fKernelChecked = true;
+		fKernelHasCounters = any;
+		if (!any) {
+			for (int fd : fDisks)
+				close(fd);
+			fDisks.clear();
+		}
 	}
 	return any;
 }

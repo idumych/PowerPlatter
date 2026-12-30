@@ -26,6 +26,8 @@ private:
 
 	std::vector<int>	fDisks;
 	int64_t				fOpenedAt = -1;
+	bool				fKernelChecked = false;
+	bool				fKernelHasCounters = false;
 	uint64_t			fCachePages = 0;
 	uint64_t			fCacheBytes = 0;
 	bool				fHaveCache = false;
